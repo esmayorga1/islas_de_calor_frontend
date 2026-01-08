@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa SIG Web</title>
+
+  <!-- LIBRERÍAS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-sidebar-v2/css/leaflet-sidebar.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+
+  <!-- ESTILOS PROPIOS -->
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <style>
+    /* Oculta el botón hamburguesa personalizado */
+    #btn_sidebar { display: none !important; }
+
+    /* Oculta COMPLETO el tab home */
+    #sidebar .leaflet-sidebar-tabs li:first-child {
+      display: none !important;
+    }
+
+    /* Ajustes de alineación */
+    #sidebar .leaflet-sidebar-tabs,
+    #sidebar .leaflet-sidebar-tabs ul {
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+
+    #sidebar .leaflet-sidebar-tabs > ul {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+    }
+
+    #sidebar .leaflet-sidebar-tabs a {
+      line-height: 40px !important;
+      height: 40px !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Botón hamburguesa (oculto por CSS, se deja para JS) -->
+  <button id="btn_sidebar">
+    <i class="fa fa-bars"></i>
+  </button>
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="leaflet-sidebar collapsed">
+
+    <!-- TABS -->
+    <div class="leaflet-sidebar-tabs">
+      <ul role="tablist">
+        <!-- Home oculto -->
+        <li><a href="#home" role="tab"><i class="fa fa-bars"></i></a></li>
+
+        <!-- SOLO filtros y herramientas -->
+        <li><a href="#filter" role="tab"><i class="fa fa-filter"></i></a></li>
+        <li><a href="#tools"  role="tab"><i class="fa fa-wrench"></i></a></li>
+      </ul>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="leaflet-sidebar-content">
+
+      <!-- HOME (vacío, no visible) -->
+      <div class="leaflet-sidebar-pane" id="home"></div>
+
+      <!-- ================= FILTROS ================= -->
+      <div class="leaflet-sidebar-pane" id="filter">
+        <h1 class="leaflet-sidebar-header">
+          Filtros
+          <span class="leaflet-sidebar-close">
+            <i class="fa fa-caret-left"></i>
+          </span>
+        </h1>
+        <!-- Aquí se inyectan tus filtros (UHI, barrios, etc.) -->
+      </div>
+
+      <!-- ================= HERRAMIENTAS ================= -->
+      <div class="leaflet-sidebar-pane" id="tools">
+        <h1 class="leaflet-sidebar-header">
+          Herramientas
+          <span class="leaflet-sidebar-close">
+            <i class="fa fa-caret-left"></i>
+          </span>
+        </h1>
+
+        <div class="tool-panel">
+
+          <h2 class="tool-section-title">
+            <i class="fa fa-ruler-combined"></i> Medición
+          </h2>
+          <button class="tool-btn" id="btn_measure_distance">
+            <i class="fa fa-ruler-horizontal"></i> Medir distancia
+          </button>
+          <button class="tool-btn" id="btn_measure_area">
+            <i class="fa fa-draw-polygon"></i> Medir área
+          </button>
+          <button class="tool-btn danger" id="btn_clear_measure">
+            <i class="fa fa-times-circle"></i> Limpiar mediciones
+          </button>
+
+          <h2 class="tool-section-title">
+            <i class="fa fa-location-crosshairs"></i> Coordenadas
+          </h2>
+          <button class="tool-btn" id="btn_coords">
+            <i class="fa fa-map-marker-alt"></i> Obtener coordenadas
+          </button>
+
+          <h2 class="tool-section-title">
+            <i class="fa fa-pencil-alt"></i> Dibujo
+          </h2>
+          <button class="tool-btn" id="btn_draw_point">
+            <i class="fa fa-dot-circle"></i> Punto
+          </button>
+          <button class="tool-btn" id="btn_draw_line">
+            <i class="fa fa-minus"></i> Línea
+          </button>
+          <button class="tool-btn" id="btn_draw_polygon">
+            <i class="fa fa-shapes"></i> Polígono
+          </button>
+          <button class="tool-btn danger" id="btn_clear_draw">
+            <i class="fa fa-trash"></i> Limpiar dibujos
+          </button>
+
+          <h2 class="tool-section-title">
+            <i class="fa fa-info-circle"></i> Identificación
+          </h2>
+          <button class="tool-btn primary" id="btn_identify">
+            <i class="fa fa-search-location"></i> Identificar entidades
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAPA -->
+  <div id="map"></div>
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-minimap/dist/Control.MiniMap.min.js"></script>
+  <script src="https://unpkg.com/leaflet-sidebar-v2/js/leaflet-sidebar.js"></script>
+  <script src="https://unpkg.com/leaflet-geometryutil"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+
+  <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>
